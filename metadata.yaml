@@ -1,4 +1,6 @@
 homepage: "https://cux.io/"
 documentation: "https://github.com/cuxio/gtm-template/blob/main/docs/INSTALLATION.md"
 # Populate only after committing template.tpl at the root of its standalone repository.
-versions: []
+versions:
+  - sha: ca59803b763fce6896fa104cebd6ce1c2a2069d0
+    changeNotes: "Initial candidate: CUX web tracker with analytics_storage consent, default subdomain sharing and installation guide."
