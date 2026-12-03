@@ -35,6 +35,7 @@ const permissions = [
   ])}),
   permission('access_consent', {consentTypes: list([map({consentType: string('analytics_storage'), read: boolean(true), write: boolean(false)})])}),
   permission('logging', {environments: string('debug')}),
+  permission('access_template_storage', {}),
 ];
 const sections = {
   INFO: JSON.stringify(info, null, 2),
@@ -47,13 +48,15 @@ const sections = {
 };
 // Optional verbatim body from an authorized editor export. Building never accepts Terms.
 const termsPath = path.join(root, 'src/gallery-terms.txt');
+let termsBody;
 if (existsSync(termsPath)) {
   const terms = readFileSync(termsPath, 'utf8').trim();
   if (!terms || /^___[A-Z_]+___/m.test(terms)) throw Error('gallery-terms.txt must contain only the exported Terms section body.');
-  sections.TERMS_OF_SERVICE = terms;
+  termsBody = terms;
 }
+const exportedSections = termsBody ? {TERMS_OF_SERVICE: termsBody, ...sections} : sections;
 const output = '// Copyright 2026 CUX Research Sp. z o. o.\n// SPDX-License-Identifier: Apache-2.0\n\n'
-  + Object.entries(sections).map(([key, value]) => `___${key}___\n\n${value}\n`).join('\n\n');
+  + Object.entries(exportedSections).map(([key, value]) => `___${key}___\n\n${value}\n`).join('\n\n');
 const target = path.join(root, 'template.tpl');
 if (process.argv.includes('--check')) {
   if (readFileSync(target, 'utf8') !== output) throw Error('template.tpl is stale. Run npm run build from extensions/cux-gtm-template.');

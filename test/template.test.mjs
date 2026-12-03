@@ -22,7 +22,7 @@ test('exports the reviewed source, defaults, icon and least-privilege endpoints'
   const fields = JSON.parse(section('TEMPLATE_PARAMETERS'));
   assert.equal(fields.find(field => field.name === 'crossSubdomain').defaultValue, true);
   const permissions = JSON.parse(section('WEB_PERMISSIONS'));
-  assert.deepEqual(permissions.map(p => p.instance.key.publicId), ['inject_script', 'access_globals', 'access_consent', 'logging']);
+  assert.deepEqual(permissions.map(p => p.instance.key.publicId), ['inject_script', 'access_globals', 'access_consent', 'logging', 'access_template_storage']);
   assert.equal(permissions[0].instance.param[0].value.listItem[0].string, 'https://dc.cux.io/analyzer.js?v=gtm-consent-a415b04c');
 });
 
