@@ -1,0 +1,24 @@
+name: Template issue
+description: Report a reproducible CUX Analytics template problem.
+body:
+  - type: markdown
+    attributes:
+      value: Do not include production tokens, cookies, visitor data or recordings. Use synthetic data and redact diagnostic output.
+  - type: input
+    id: version
+    attributes:
+      label: Template version or commit
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction and consent sequence
+      description: Include expected and actual behavior, browser, CMP name/version and when consent changes.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Redacted Preview diagnostics
+      description: Describe tag status, script/connection failures and whether a recording starts. Do not attach real visitor recordings.

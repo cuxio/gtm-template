@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Loads the fixed endpoint after consent",
+    "code": "require('templateStorage').clear();\nmock('copyFromWindow', function() { return undefined; });\nmock('setInWindow', true);\nmock('createQueue', function() {});\nmock('addConsentListener', function() {});\nmock('logToConsole', function() {});\nmock('injectScript', function(url, success) { success(); });\nmock('isConsentGranted', true);\nrunCode({projectToken: 'fixture'});\nassertApi('injectScript').wasCalled();\nassertApi('setInWindow').wasCalledWith('_cuxSettings', {id: 'fixture', crossSubdomain: true}, false);\nassertApi('gtmOnSuccess').wasCalled();"
+  },
+  {
+    "name": "Supports explicit hostname isolation",
+    "code": "require('templateStorage').clear();\nmock('copyFromWindow', function() { return undefined; });\nmock('setInWindow', true);\nmock('createQueue', function() {});\nmock('addConsentListener', function() {});\nmock('logToConsole', function() {});\nmock('injectScript', function(url, success) { success(); });\nmock('isConsentGranted', true);\nrunCode({projectToken: 'fixture', crossSubdomain: false});\nassertApi('setInWindow').wasCalledWith('_cuxSettings', {id: 'fixture', crossSubdomain: false}, false);"
+  },
+  {
+    "name": "Denial performs no injection or global write",
+    "code": "require('templateStorage').clear();\nmock('copyFromWindow', function() { return undefined; });\nmock('setInWindow', true);\nmock('createQueue', function() {});\nmock('addConsentListener', function() {});\nmock('logToConsole', function() {});\nmock('injectScript', function(url, success) { success(); });\nmock('isConsentGranted', false);\nrunCode({projectToken: 'fixture'});\nassertApi('injectScript').wasNotCalled();\nassertApi('setInWindow').wasNotCalled();\nassertApi('gtmOnSuccess').wasCalled();"
+  },
+  {
+    "name": "Rejects an empty token",
+    "code": "require('templateStorage').clear();\nmock('copyFromWindow', function() { return undefined; });\nmock('setInWindow', true);\nmock('createQueue', function() {});\nmock('addConsentListener', function() {});\nmock('logToConsole', function() {});\nmock('injectScript', function(url, success) { success(); });\nmock('isConsentGranted', true);\nrunCode({projectToken: '  '});\nassertApi('injectScript').wasNotCalled();\nassertApi('gtmOnFailure').wasCalled();"
+  },
+  {
+    "name": "Rejects a different existing project",
+    "code": "require('templateStorage').clear();\nmock('copyFromWindow', function() { return undefined; });\nmock('setInWindow', true);\nmock('createQueue', function() {});\nmock('addConsentListener', function() {});\nmock('logToConsole', function() {});\nmock('injectScript', function(url, success) { success(); });\nmock('isConsentGranted', true);\nmock('copyFromWindow', {id: 'other', crossSubdomain: true});\nrunCode({projectToken: 'fixture'});\nassertApi('setInWindow').wasNotCalled();\nassertApi('gtmOnFailure').wasCalled();"
+  },
+  {
+    "name": "Reports script load failure",
+    "code": "require('templateStorage').clear();\nmock('copyFromWindow', function() { return undefined; });\nmock('setInWindow', true);\nmock('createQueue', function() {});\nmock('addConsentListener', function() {});\nmock('logToConsole', function() {});\nmock('injectScript', function(url, success) { success(); });\nmock('isConsentGranted', true);\nmock('injectScript', function(url, success, failure) { failure(); });\nrunCode({projectToken: 'fixture'});\nassertApi('gtmOnFailure').wasCalled();\nassertApi('gtmOnSuccess').wasNotCalled();"
+  }
+]

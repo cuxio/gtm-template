@@ -1,0 +1,17 @@
+{
+  "name": "@cuxio/gtm-template",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CUX web tag template for Google Tag Manager",
+  "license": "Apache-2.0",
+  "engines": {"node": ">=20"},
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:sdk": "node scripts/test-sdk.mjs",
+    "test:sdk:browser": "node scripts/test-sdk-browser.cjs",
+    "verify": "node scripts/build.mjs --check && node --test test/*.test.mjs",
+    "version:gallery": "node scripts/version.mjs",
+    "export": "node scripts/export.mjs"
+  }
+}

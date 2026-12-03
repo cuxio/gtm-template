@@ -1,0 +1,4 @@
+homepage: "https://cux.io/"
+documentation: "https://github.com/cuxio/gtm-template/blob/main/docs/INSTALLATION.md"
+# Populate only after committing template.tpl at the root of its standalone repository.
+versions: []
