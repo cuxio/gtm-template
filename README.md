@@ -3,10 +3,9 @@
 Install the CUX web tracker through a custom tag template. Analyze visits,
 recordings, heatmaps and user journeys with your existing CUX website project.
 
-**Status: candidate tested in GTM Preview, not published in the Community Template Gallery.**
+**Status: submitted for Community Template Gallery review on 2026-12-03; not yet listed.**
 Use the [installation and consent guide](docs/INSTALLATION.md) for evaluation.
-Complete the release checks in [MAINTAINING.md](MAINTAINING.md) before Gallery
-submission or production use.
+Follow [MAINTAINING.md](MAINTAINING.md) for release checks and production evaluation.
 
 ## Configure the tag
 
@@ -73,7 +72,8 @@ does not add custom events, user identification or arbitrary SDK URLs.
 
 The sandbox may load only the fixed Analyzer URL, access the CUX bootstrap globals,
 execute CUX's forced teardown, read `analytics_storage`, and log errors in GTM
-debug mode. It requests no direct cookie, storage or dataLayer permissions.
+debug mode. It stores consent subscription state in template-local storage; it
+requests no direct page cookie, localStorage or dataLayer permissions.
 The loaded SDK runs in the page and uses its ordinary project configuration and
 network endpoints; the template permission list is not a sandbox around that SDK.
 
@@ -126,8 +126,8 @@ npm run export -- /absolute/path/to/new-directory
 ```
 
 The destination must not exist. Export copies repository files without creating a
-remote, accepting terms or publishing. `metadata.yaml` intentionally contains no
-release SHA until a template commit exists at the standalone repository root.
+remote, accepting terms or publishing. `metadata.yaml` records the actual template commit at the standalone repository
+root; add a new version only after committing its reviewed template.
 
 The template integration is licensed under Apache 2.0. Loading the CUX service or
 SDK does not change their separate terms or licenses.
